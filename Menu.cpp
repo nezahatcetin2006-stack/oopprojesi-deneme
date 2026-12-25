@@ -1,78 +1,62 @@
-/*
-- Yazar: Zehra Sodaci
-- Tarih: 24.12.2026
-- Aciklama: Ana menu metotlari ve giris/listeleme akisi.
- */
+// Yazar: Zehra Sodaci
+// Tarih: 25.12.2026
+// Aciklama: Menu sinifi metotlari.
+
 #include "Menu.h"
 #include "Department.h"
 #include "User.h"
-
-#include <exception>
 #include <iostream>
 #include <limits>
+#include <string>
 
-using namespace std;
+Menu::Menu(const std::string& title)
+    : title(title) {}
 
-Menu::Menu(const string& title) : title(title) {}
-
-int Menu::readInt(const string& prompt) {
-    int value = 0;
-    while (true) {
-        cout << prompt;
-        if (cin >> value) {
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            return value;
-        }
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Gecersiz giris. Lutfen bir sayi giriniz.\n";
+int Menu::readInt(const std::string& prompt) {
+    int value = -1;
+    std::cout << prompt;
+    if (!(std::cin >> value)) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return -1;
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    return value;
 }
 
 void Menu::run(Department& dept) {
-    int secim = 0;
+    while (true) {
+        std::cout << "\n=== " << title << " ===\n";
+        std::cout << "1. Giris Yap\n";
+        std::cout << "0. Cikis\n";
 
-    do {
-        cout << "\n=== " << title << " ===\n";
-        cout << "1. Giris yap\n";
-        cout << "2. Dersleri listele\n";
-        cout << "3. Cikis\n";
+        int secim = readInt("Seciminiz: ");
 
-        secim = readInt("Seciminiz: ");
-
-        switch (secim) {
-            case 1: {
-                string kullaniciAdi, sifre;
-                cout << "Kullanici adini giriniz: ";
-                getline(cin, kullaniciAdi);
-                cout << "Sifreyi giriniz: ";
-                getline(cin, sifre);
-
-                try {
-                    User* aktifKullanici = dept.login(kullaniciAdi, sifre);
-                    if (aktifKullanici != nullptr) {
-                        aktifKullanici->printProperties();
-                        aktifKullanici->showMenu(dept);
-                        cout << "Oturum kapatildi.\n";
-                    } else {
-                        cout << "Kullanici adi veya sifre hatali.\n";
-                    }
-                } catch (const exception& ex) {
-                    cout << "Giris hatasi: " << ex.what() << "\n";
-                }
-                break;
-            }
-            case 2: {
-                // Department sinifina printCourses() veya getCourses() eklendiginde buradan cagrilir.
-                dept.printCourses();
-                break;
-            }
-            case 3:
-                cout << "Cikis yapiliyor.\n";
-                break;
-            default:
-                cout << "Gecersiz secim.\n";
-                break;
+        if (secim == 0) {
+            std::cout << "Programdan cikiliyor.\n";
+            break;
         }
-    } while (secim != 3);
+
+        if (secim == 1) {
+            std::string username;
+            std::string password;
+
+            std::cout << "Kullanici adi: ";
+            std::getline(std::cin, username);
+            std::cout << "Sifre: ";
+            std::getline(std::cin, password);
+
+            User* aktifKullanici = dept.login(username, password);
+            if (aktifKullanici == nullptr) {
+                std::cout << "Hatali kullanici adi veya sifre.\n";
+                continue;
+            }
+
+            std::cout << "\nHos geldiniz, " << aktifKullanici->getName()
+                      << " (" << aktifKullanici->getRole() << ")\n";
+            aktifKullanici->showMenu(dept);
+        } else {
+            std::cout << "Gecersiz secim.\n";
+        }
+    }
 }

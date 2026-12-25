@@ -29,7 +29,7 @@ class Course {
         int capacity;
         CourseStatus status;
         // Sahiplik (Ownership): instructor, assessments ve policy pointer'lari
-        // disaridan (Department / main) yonetilir; Course bunlari delete etmez.
+        // disaridan (Department / main / Instructor) yonetilir; Course bunlari delete etmez.
         Instructor* instructor;
         std::vector<Assessment*> assessments;
         std::vector<Enrollment> enrollments;
