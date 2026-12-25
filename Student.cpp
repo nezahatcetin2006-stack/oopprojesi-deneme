@@ -8,6 +8,7 @@
 #include "Course.h"
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 using namespace std;
 
@@ -22,7 +23,7 @@ namespace {
 
     void ekranTemizleVeBekle() {
         cout << "\nDevam etmek icin Enter'a basin...";
-        cin.ignore(10000, '\n');
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cin.get();
         ekraniTemizle();
     }
@@ -63,23 +64,26 @@ void Student::showMenu(Department& dept) {
 
         if (cin.fail()) {
             cin.clear();
-            cin.ignore(10000, '\n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Gecersiz giris.\n";
             continue;
         }
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         if (secim == 1) {
             ekraniTemizle();
             const vector<Course*>& dersler = dept.getCourses();
-            if (dersler.empty()) {
-                cout << "Tanimli ders bulunamadi.\n";
-            } else {
-                for (Course* c : dersler) {
-                    if (c != nullptr) {
-                        c->printProperties();
-                        cout << "-----------------\n";
-                    }
+            bool acikDersVar = false;
+            cout << "\n--- Acik Dersler ---\n";
+            for (Course* c : dersler) {
+                if (c != nullptr && c->getStatus() == CourseStatus::Open) {
+                    c->printProperties();
+                    cout << "-----------------\n";
+                    acikDersVar = true;
                 }
+            }
+            if (!acikDersVar) {
+                cout << "Kayda acik ders bulunamadi.\n";
             }
             ekranTemizleVeBekle();
         } else if (secim == 2) {
@@ -89,10 +93,11 @@ void Student::showMenu(Department& dept) {
 
             if (cin.fail()) {
                 cin.clear();
-                cin.ignore(10000, '\n');
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 cout << "Gecersiz Ders ID.\n";
                 continue;
             }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             try {
                 if (dept.enroll(this, courseID)) {
@@ -109,10 +114,11 @@ void Student::showMenu(Department& dept) {
 
             if (cin.fail()) {
                 cin.clear();
-                cin.ignore(10000, '\n');
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 cout << "Gecersiz Ders ID.\n";
                 continue;
             }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             Course* c = dept.findCourse(courseID);
             if (c != nullptr) {
@@ -122,10 +128,17 @@ void Student::showMenu(Department& dept) {
                 } catch (const exception& e) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
+            } else {
+                cout << "Ders bulunamadi.\n";
             }
             ekranTemizleVeBekle();
         } else if (secim == 4) {
             ekraniTemizle();
+            cout << "\n--- Ogrenci Bilgileri ---\n";
+            printProperties();
+            cout << "Toplam Kredi: " << dept.totalCredits(userID)
+                 << " / " << maxCredits << "\n";
+
             cout << "\n--- Derslerim ve Notlarim ---\n";
             bool kayitVar = false;
             for (Course* c : dept.getCourses()) {

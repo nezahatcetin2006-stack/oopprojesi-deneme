@@ -1,7 +1,7 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
- * Aciklama: Student sinifi.
+- Yazar: Zehra Sodaci
+- Tarih: 24.12.2026
+- Aciklama: Student sinifi.
  */
 #ifndef STUDENT_H
 #define STUDENT_H

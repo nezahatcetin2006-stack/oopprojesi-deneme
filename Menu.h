@@ -1,7 +1,7 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
- * Aciklama: Ana menu sinifi tanimi.
+- Yazar: Zehra Sodaci
+- Tarih: 24.12.2026
+- Aciklama: Ana menu sinifi tanimi.
  */
 #ifndef MENU_H
 #define MENU_H
