@@ -183,17 +183,13 @@ void Course::finalizeGrades() {
     }
 
     for (std::size_t i = 0; i < enrollments.size(); i++) {
-        std::vector<double> notlar = enrollments[i].getScores();
-        if (notlar.size() < assessments.size()) {
-            throw std::runtime_error("Tum ogrencilerin butun notlari girilmeden kesinlestirme yapilamaz.");
-        }
-
         double ort = enrollments[i].calculateAverage(assessments);
 
-        // barajdan kalan var mi kontrolu
+        // barajdan kalan var mi kontrolu (girilmemis not 0 sayilir)
         bool gecti = true;
+        const std::vector<double>& notlar = enrollments[i].getScores();
         for (std::size_t j = 0; j < assessments.size(); j++) {
-            double notDegeri = notlar[j];
+            double notDegeri = (j < notlar.size()) ? notlar[j] : 0.0;
 
             if (assessments[j]->isPassing(notDegeri) == false) {
                 gecti = false;

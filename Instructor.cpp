@@ -203,6 +203,10 @@ void Instructor::showMenu(Department& dept) {
                 cout << "Ders bulunamadi.\n";
                 continue;
             }
+            if (!c->isTaughtBy(this)) {
+                cout << "Bu dersin not listesini goruntuleme yetkiniz yok.\n";
+                continue;
+            }
             c->printGradeList();
             ekranTemizleVeBekle();
         } else if (secim == 6) {
